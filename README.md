@@ -1,15 +1,15 @@
-# Content Saver Bot (`CodingLanguage`)
+# Content Saver Bot
 
 Telegram bot deployed on **Render Free** with a supervised Flask/Gunicorn health server and Pyrofork bot runner.
 
 ## Project Structure
 
 - `start.py` — process supervisor: runs Gunicorn (`0.0.0.0:$PORT`) and `bot.py` with backoff restarts and clean `SIGTERM`/`SIGINT` shutdown
-- `bot.py` — Pyrofork bot entrypoint (loads plugins from `CodingLanguage/`, writes heartbeats, runs keep-alive pings, validates config, handles fatal auth errors cleanly)
+- `bot.py` — Pyrofork bot entrypoint (loads plugins from `plugins/`, writes heartbeats, runs keep-alive pings, validates config, handles fatal auth errors cleanly)
 - `app.py` — Flask health server serving `GET /` and `GET /health`
 - `keepalive.py` — periodic self-ping to `<public-url>/health` so Render Free stays warm while awake
 - `config.py` — environment variable parsing and startup validation
-- `CodingLanguage/` — Pyrogram/Pyrofork plugin package (renamed from `TechVJ`) with starter `/start`, `/ping`, and `/status` handlers
+- `plugins/` — Pyrogram/Pyrofork plugin package (renamed from `TechVJ`) with starter `/start`, `/ping`, and `/status` handlers
 - `Dockerfile`, `render.yaml`, `Procfile`, `run cmd.txt` — deployment files configured for Render
 
 ## Deploy on Render Free
@@ -38,4 +38,4 @@ Render Free web services spin down after **15 minutes** without incoming HTTP tr
 
 ## Adding Your Full Bot Handlers
 
-The original `TechVJ/` plugin files were not present in this repository, so `CodingLanguage/` currently includes starter `/start`, `/ping`, and `/status` commands. Copy your handler `.py` files into `CodingLanguage/`, replace any `TechVJ` imports with `CodingLanguage`, and replace `CodingLanguage/start.py` if your handlers define `/start`.
+The original `TechVJ/` plugin files were not present in this repository, so `plugins/` currently includes starter `/start`, `/ping`, and `/status` commands. Copy your handler `.py` files into `plugins/`, replace any `TechVJ` imports with `plugins`, and replace `plugins/start.py` if your handlers define `/start`.

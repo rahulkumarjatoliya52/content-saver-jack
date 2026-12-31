@@ -1,4 +1,4 @@
-# CodingLanguage Plugins
+# Bot Plugins
 
 This folder replaces the missing `TechVJ/` plugin root referenced by `bot.py`.
 
@@ -11,6 +11,6 @@ Starter handlers included in `start.py`:
 
 ## Adding your existing content-saver handlers
 
-1. Copy your handler `.py` files into `CodingLanguage/`.
-2. Replace any imports like `from TechVJ...` or `import TechVJ...` with `CodingLanguage`.
+1. Copy your handler `.py` files into `plugins/`.
+2. Replace any imports like `from TechVJ...` or `import TechVJ...` with `plugins`.
 3. Replace `start.py` if your handler files already define `/start`.

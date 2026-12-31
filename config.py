@@ -68,7 +68,7 @@ ERROR_MESSAGE = str_to_bool(os.environ.get("ERROR_MESSAGE"), default=True)
 PORT = parse_int("PORT", 10000)
 WORKERS = max(1, parse_int("WORKERS", 20))
 SLEEP_THRESHOLD = max(1, parse_int("SLEEP_THRESHOLD", 15))
-PLUGIN_ROOT = os.environ.get("PLUGIN_ROOT", "CodingLanguage").strip() or "CodingLanguage"
+PLUGIN_ROOT = os.environ.get("PLUGIN_ROOT", "plugins").strip() or "plugins"
 
 # Keep-alive settings for free web hosts (Render spins down after 15 min idle)
 KEEPALIVE_ENABLED = str_to_bool(os.environ.get("KEEPALIVE_ENABLED"), default=True)
