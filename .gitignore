@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+!.env.example
+*.session
+*.session-journal
+.venv/
+venv/
+tmp/
+.pytest_cache/

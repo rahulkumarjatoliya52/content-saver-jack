@@ -1,0 +1,39 @@
+services:
+  - type: web
+    name: content-saver-jack
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMINS
+        sync: false
+      - key: CHANNEL_ID
+        sync: false
+      - key: DB_URI
+        sync: false
+      - key: DB_NAME
+        value: jackcontentsaver
+      - key: LOGIN_SYSTEM
+        value: "True"
+      - key: STRING_SESSION
+        sync: false
+      - key: WAITING_TIME
+        value: "10"
+      - key: ERROR_MESSAGE
+        value: "True"
+      - key: WORKERS
+        value: "20"
+      - key: SLEEP_THRESHOLD
+        value: "15"
+      - key: KEEPALIVE_ENABLED
+        value: "True"
+      - key: KEEPALIVE_URL
+        sync: false
+      - key: PING_INTERVAL
+        value: "600"

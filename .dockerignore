@@ -1,0 +1,12 @@
+.git
+.gitignore
+__pycache__
+*.py[cod]
+.env
+.env.*
+*.session
+*.session-journal
+.venv
+venv
+README.md
+CodingLanguage/README.md
